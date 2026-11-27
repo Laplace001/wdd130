@@ -5,11 +5,21 @@
 }
 
 :root {
+    /* --- Colors --- */
     --primary-color: #d8c8f0;
+    --primary-dark: #6b5ba8;
+    /* darker lavender for text/buttons */
     --accent1-color: #1a5276;
     --accent2-color: #333;
-    --heading-font: 'Times New Roman', serif;
+    --secondary-color: #4CAF50;
+    /* ✅ now defined */
+    --text-light: #ffffff;
+    /* ✅ now defined */
+    --text-muted: #555;
+
+    /* --- Fonts (consistent naming) --- */
     --body-font: Arial, Helvetica, sans-serif;
+    --heading-font: 'Times New Roman', serif;
 }
 
 body {
@@ -20,13 +30,95 @@ body {
     padding: 20px;
 }
 
+/* ---------- Hero (Home page) ---------- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--text-light);
+    z-index: 10;
+    width: 90%;
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Page header (Trips page) ---------- */
+.page-header {
+    background: linear-gradient(135deg, var(--accent1-color), #2e7d5b);
+    color: var(--text-light);
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.page-header-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+.page-header-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.section-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: var(--accent1-color);
+}
+
+/* ---------- Layout ---------- */
+.home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
 .container {
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
     border: 1px solid #ccc;
     padding-bottom: 20px;
 }
 
+/* ---------- Header ---------- */
 header {
     background-color: var(--primary-color);
     padding: 20px;
@@ -90,6 +182,12 @@ nav a.active {
     background-color: #ddd;
 }
 
+nav a:focus-visible {
+    outline: 2px solid var(--accent1-color);
+    outline-offset: 2px;
+}
+
+/* ---------- Company info (Contact page) ---------- */
 .company-info {
     text-align: center;
     padding: 30px 20px;
@@ -108,6 +206,7 @@ nav a.active {
     font-weight: bold;
 }
 
+/* ---------- Contact page layout ---------- */
 .content-wrapper {
     display: flex;
     padding: 0 40px;
@@ -139,14 +238,19 @@ nav a.active {
     margin-top: -20px;
     margin-left: -10px;
 }
-iframe{
-    width:400px;
+
+iframe {
+    width: 100%;
+    max-width: 400px;
+    height: 300px;
+    border: 0;
 }
 
 .form-section {
     flex: 1;
 }
 
+/* Contact form (horizontal layout) */
 .form-group {
     display: flex;
     align-items: center;
@@ -189,32 +293,85 @@ textarea.form-control {
     margin-right: 8px;
 }
 
-.newsletter-check {
-    display: flex;
-    align-items: center;
-    font-size: 0.8rem;
-    margin: 15px 0;
-    justify-content: flex-end;
+/* ---------- Newsletter (Home page) ---------- */
+.newsletter-section {
+    background-color: var(--accent1-color);
+    /* was undefined var */
+    padding: 4rem 5%;
+    text-align: center;
 }
 
-.newsletter-check input {
-    margin-right: 8px;
+.newsletter-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-container h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-light);
+}
+
+.newsletter-container p {
+    margin-bottom: 2rem;
+    color: #eee;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+/* newsletter-scoped form-group — does NOT clash with contact form */
+.newsletter-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.newsletter-form .form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.newsletter-form .form-group input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+}
+
+.newsletter-form .form-group input:focus {
+    outline: none;
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 5px rgba(43, 76, 59, 0.3);
 }
 
 .submit-btn {
-    width: 100%;
-    padding: 10px;
-    background-color: #e0e0e0;
-    border: 1px solid #999;
-    cursor: pointer;
+    background-color: var(--primary-dark);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
     font-weight: bold;
-    border-radius: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
 }
 
 .submit-btn:hover {
-    background-color: #ccc;
+    background-color: var(--accent1-color);
 }
 
+/* ---------- Team (About page) ---------- */
 .team-section {
     background-color: #f4f4f4;
     padding: 20px;
@@ -245,23 +402,253 @@ textarea.form-control {
     width: 100px;
     height: 100px;
     object-fit: cover;
-    /* crops instead of stretching */
     object-position: center;
-    /* focuses on the face */
     border-radius: 50%;
-    /* circle — or 4px for rounded square */
     border: 2px solid #999;
-    /* matches your wireframe border */
     background-color: #ccc;
-    /* shows while loading / if missing */
     margin-bottom: 10px;
     display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--heading-font);
+    color: var(--accent1-color);
+    /* was unreadable light lavender */
 }
 
 .employee-card p {
     font-size: 0.9rem;
 }
 
+/* ---------- CTA (Trips page) ---------- */
+.cta-contact {
+    background-color: var(--accent1-color);
+    /* was undefined var */
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.cta-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 3rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid var(--secondary-color);
+}
+
+.cta-container h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--accent1-color);
+}
+
+.cta-container p {
+    margin-bottom: 2rem;
+    color: var(--text-muted);
+}
+
+/* ✅ New styles for previously unstyled .cta-button */
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent1-color);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible {
+    background-color: var(--primary-dark);
+}
+
+/* ---------- Trips ---------- */
+.trip-details-section {
+    padding: 5rem 5%;
+    background-color: #fff;
+}
+
+.trip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.trip-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.trip-card:hover {
+    transform: translateY(-8px);
+}
+
+.trip-img-wrapper {
+    position: relative;
+    height: 220px;
+}
+
+.trip-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.difficulty-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.difficulty-badge.easy,
+.table-badge.easy {
+    background-color: #4CAF50;
+}
+
+.difficulty-badge.moderate,
+.table-badge.moderate {
+    background-color: #FF9800;
+}
+
+.difficulty-badge.hard,
+.table-badge.hard {
+    background-color: #f44336;
+}
+
+.trip-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.trip-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent1-color);
+}
+
+.trip-duration {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed #ccc;
+}
+
+.trip-info p {
+    color: #444;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.trip-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.trip-features li {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 20px;
+}
+
+.trip-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+/* ---------- Table ---------- */
+.table-section {
+    padding: 0 5% 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+table thead {
+    background-color: var(--accent1-color);
+    /* darker for contrast */
+    color: #fff;
+}
+
+table caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0 0 0.75rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+table th,
+table td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.table-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* ---------- Footer ---------- */
 footer {
     background-color: var(--primary-color);
     padding: 20px 40px;
@@ -275,9 +662,8 @@ footer {
 footer .socialmedia {
     display: flex;
     flex-direction: row;
-    /* stack icons vertically */
+    /* icons in a horizontal row */
     align-items: center;
-    /* center each icon in the column */
     gap: 10px;
     margin-top: 10px;
 }
@@ -286,7 +672,6 @@ footer .socialmedia a {
     display: inline-flex;
     text-decoration: none;
     line-height: 0;
-    /* removes extra space under the image */
 }
 
 footer .socialmedia img {
@@ -302,6 +687,7 @@ footer .socialmedia a:focus-visible img {
     opacity: 0.8;
 }
 
+/* ---------- Responsive ---------- */
 @media (max-width: 768px) {
     body {
         padding: 10px;
@@ -321,6 +707,10 @@ footer .socialmedia a:focus-visible img {
         justify-content: center;
     }
 
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+
     .employees-grid {
         flex-direction: column;
         align-items: center;
@@ -331,8 +721,15 @@ footer .socialmedia a:focus-visible img {
     }
 
     footer {
-        flex-direction: row;
+        flex-direction: column;
         gap: 15px;
         padding: 20px;
+        text-align: center;
+    }
+
+    table th,
+    table td {
+        padding: 0.75rem;
+        font-size: 0.85rem;
     }
 }

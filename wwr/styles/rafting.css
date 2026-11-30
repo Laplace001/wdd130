@@ -44,33 +44,25 @@ body {
     object-fit: cover;
     display: block;
 }
+
 .hero {
-  position: relative;
-  background: url("rafting-hero.jpg") center / cover no-repeat;
-  color: #fff;
+    position: relative;
+    background: url("rafting-hero.jpg") center / cover no-repeat;
+    color: #fff;
 }
 
 .hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 1;
-}
-
-/* Keep text and links above the dark tint */
-.hero > * {
-  position: relative;
-  z-index: 2;
-}
-
-/* 
-.hero::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.4);
-} */
+    z-index: 1;
+}
+
+.hero>* {
+    position: relative;
+    z-index: 2;
+}
 
 .hero-content {
     position: absolute;
@@ -226,7 +218,7 @@ nav a:focus-visible {
     font-weight: bold;
 }
 
-/* ---------- Contact page layout ---------- */
+
 .content-wrapper {
     display: flex;
     padding: 0 40px;
@@ -270,7 +262,7 @@ iframe {
     flex: 1;
 }
 
-/* Contact form (horizontal layout) */
+
 .form-group {
     display: flex;
     align-items: center;
@@ -313,7 +305,6 @@ textarea.form-control {
     margin-right: 8px;
 }
 
-/* ---------- Newsletter (Home page) ---------- */
 .newsletter-section {
     background-color: var(--accent1-color);
     /* was undefined var */
@@ -347,8 +338,6 @@ textarea.form-control {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     text-align: left;
 }
-
-/* newsletter-scoped form-group — does NOT clash with contact form */
 .newsletter-form .form-group {
     display: flex;
     flex-direction: column;
@@ -391,7 +380,7 @@ textarea.form-control {
     background-color: var(--accent1-color);
 }
 
-/* ---------- Team (About page) ---------- */
+
 .team-section {
     background-color: #f4f4f4;
     padding: 20px;
@@ -445,7 +434,7 @@ h6 {
     font-size: 0.9rem;
 }
 
-/* ---------- CTA (Trips page) ---------- */
+
 .cta-contact {
     background-color: var(--accent1-color);
     /* was undefined var */
@@ -474,7 +463,6 @@ h6 {
     color: var(--text-muted);
 }
 
-/* ✅ New styles for previously unstyled .cta-button */
 .cta-button {
     display: inline-block;
     background-color: var(--accent1-color);
@@ -491,10 +479,12 @@ h6 {
     background-color: var(--primary-dark);
 }
 
-/* ---------- Trips ---------- */
 .trip-details-section {
     padding: 5rem 5%;
     background-color: #fff;
+}
+.grid-container{
+    grid-template-columns:1fr,1fr;
 }
 
 .trip-grid {
@@ -609,7 +599,6 @@ h6 {
     font-weight: bold;
 }
 
-/* ---------- Table ---------- */
 .table-section {
     padding: 0 5% 5rem;
     max-width: 1200px;
@@ -668,7 +657,6 @@ table tbody tr:hover {
     color: #fff;
 }
 
-/* ---------- Footer ---------- */
 footer {
     background-color: var(--primary-color);
     padding: 20px 40px;

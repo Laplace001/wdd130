@@ -473,20 +473,18 @@ h6 {
     font-weight: bold;
     transition: background-color 0.3s ease;
 }
-
 .cta-button:hover,
 .cta-button:focus-visible {
     background-color: var(--primary-dark);
 }
-
 .trip-details-section {
     padding: 5rem 5%;
     background-color: #fff;
 }
 .grid-container{
     grid-template-columns:1fr,1fr;
+    display: grid;
 }
-
 .trip-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -494,7 +492,6 @@ h6 {
     max-width: 1200px;
     margin: 0 auto;
 }
-
 .trip-card {
     background: #fff;
     border-radius: 12px;
@@ -514,13 +511,11 @@ h6 {
     position: relative;
     height: 220px;
 }
-
 .trip-img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
 .difficulty-badge {
     position: absolute;
     top: 15px;
@@ -533,7 +528,6 @@ h6 {
     text-transform: uppercase;
     letter-spacing: 1px;
 }
-
 .difficulty-badge.easy,
 .table-badge.easy {
     background-color: #4CAF50;

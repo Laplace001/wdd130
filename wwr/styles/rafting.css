@@ -482,7 +482,7 @@ h6 {
     background-color: #fff;
 }
 .grid-container{
-    grid-template-columns:1fr,1fr;
+    grid-template-columns:1fr 1fr;
     display: grid;
     }
     
@@ -491,7 +491,7 @@ h6 {
     }
 
     .grid-item img{
-        width: 390px;
+        width: 300px;
     }
     .trip-grid {
     display: grid;

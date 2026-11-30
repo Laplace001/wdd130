@@ -44,13 +44,33 @@ body {
     object-fit: cover;
     display: block;
 }
+.hero {
+  position: relative;
+  background: url("rafting-hero.jpg") center / cover no-repeat;
+  color: #fff;
+}
 
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Keep text and links above the dark tint */
+.hero > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* 
 .hero::after {
     content: '';
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.4);
-}
+} */
 
 .hero-content {
     position: absolute;

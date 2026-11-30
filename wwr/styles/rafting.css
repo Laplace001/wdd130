@@ -484,11 +484,16 @@ h6 {
 .grid-container{
     grid-template-columns:1fr,1fr;
     display: grid;
-}
-.grid-item {
-width: 300px;
-}
-.trip-grid {
+    }
+    
+    .grid-item {
+        width: 300px;
+    }
+
+    .grid-item img{
+        width: 390px;
+    }
+    .trip-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 2.5rem;
